@@ -5,16 +5,20 @@
     <table>
         <thead>
             <tr>
-                <td>Tag</td>
-                <td>Description</td>
+                {% for field in fields %}
+                <th>{{ field }}</th>
+                {% endfor %}
             </tr>
+
         </thead>
+
         <tbody>
             {% for tag in tags %}  <!--for loop in html -->
-            <tr>
-                <td>{{ tag[0] }}</td>  <!--tag contains a list containing a tag and descriptions-->
-                <td>{{ tag[1] }}</td>
-            </tr>
+                <tr>
+                {% for data in tag %}
+                    <td>{{ data }}</td>
+                {% endfor %}
+                </tr>
             {% endfor %}  <!--end the for loop-->
         </tbody>
     </table>

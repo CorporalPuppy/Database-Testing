@@ -28,6 +28,7 @@ def render_home():  # put application's code here
 @app.route('/tags/<tag_type>')  # if webpage address goes to this run the following function
 def render_webpage(tag_type):
     title = tag_type.upper()
+    columns = ['Tag', 'Description']
     # get the tag and description data values FROM the database but only if the type field is 'HTML'
     query = "SELECT tag, description FROM html_tags WHERE type=?"  # basically the command we will have
     con = create_connection(DATABASE)
@@ -36,7 +37,21 @@ def render_webpage(tag_type):
     cur.execute(query, (title,))
     tag_list = cur.fetchall()  # contains all the tags that fulfill the query command
     con.close()
-    return render_template("webtags.html", tags=tag_list, title=title, types=get_types())
+    return render_template("webtags.html", tags=tag_list, title=title, types=get_types(), fields=columns)
+
+
+@app.route('/tags/cars')
+def render_cars():
+    title = 'CARS'
+    columns = ['Make', 'Model', 'Year From']
+    query = "SELECT make, model, year_from FROM car_list"
+    con = create_connection(DATABASE)
+    cur = con.cursor()
+    cur.execute(query)
+    tag_list = cur.fetchall()
+    print(tag_list)
+    con.close()
+    return render_template("webtags.html", tags=tag_list, title=title, types=get_types(), fields=columns)
 
 
 @app.route('/search', methods=['GET', 'POST'])
