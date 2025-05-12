@@ -1,0 +1,21 @@
+{% extends "base.html" %}  <!--means that this html is just an extension so copy everything on base.html-->
+
+{% block main %}  <!--this is the content of 'main' if called from base.html-->
+    <h2>{{ title }}</h2>  <!--reference to title parameter passed when html was rendered-->
+    <table>
+        <thead>
+            <tr>
+                <td>Tag</td>
+                <td>Description</td>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tag in tags %}  <!--for loop in html -->
+            <tr>
+                <td>{{ tag[0] }}</td>  <!--tag contains a list containing a tag and descriptions-->
+                <td>{{ tag[1] }}</td>
+            </tr>
+            {% endfor %}  <!--end the for loop-->
+        </tbody>
+    </table>
+{% endblock %}
