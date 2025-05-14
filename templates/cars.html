@@ -1,0 +1,25 @@
+{% extends "base.html" %}  <!--means that this html is just an extension so copy everything on base.html-->
+
+{% block main %}  <!--this is the content of 'main' if called from base.html-->
+    <h2>{{ title }}</h2>  <!--reference to title parameter passed when html was rendered-->
+    <table>
+    <tr>
+        <th><a href="/?sort=make">{{ field[0] }}</a></th>
+        <th><a href="/?sort=model">{{ field[1] }}</a></th>
+        <th><a href="/?sort=year_from">{{ field[2] }}</a></th>
+    </tr>
+    {% for tag in tags %}  <!--for loop in html -->
+        <tr>
+        {% for data in range(tag|length) %}
+            {% if data == 0 %}
+                <td>{{ tag[data] }}</td>
+            {% else %}
+                <td>{{ tag[data] }}</td>
+            {% endif %}
+
+        {% endfor %}
+        </tr>
+
+    {% endfor %}  <!--end the for loop-->
+    </table>
+{% endblock %}

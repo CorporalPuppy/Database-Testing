@@ -20,6 +20,17 @@ def create_connection(db_file):
     return None
 
 
+def get_data_list(database, query, field_parameter=''):
+    con = create_connection(database)
+    cur = con.cursor()
+    if field_parameter != '':
+        cur.execute(query, (field_parameter,))
+    else:
+        cur.execute(query)
+    tag_list = cur.fetchall()  # contains all the tags that fulfill the query command
+    con.close()
+    return tag_list
+
 @app.route('/')
 def render_home():  # put application's code here
     return render_template("index.html", types=get_types())
@@ -31,27 +42,27 @@ def render_webpage(tag_type):
     columns = ['Tag', 'Description']
     # get the tag and description data values FROM the database but only if the type field is 'HTML'
     query = "SELECT tag, description FROM html_tags WHERE type=?"  # basically the command we will have
-    con = create_connection(DATABASE)
-    cur = con.cursor()
-    # Query the database
-    cur.execute(query, (title,))
-    tag_list = cur.fetchall()  # contains all the tags that fulfill the query command
-    con.close()
+    tag_list = get_data_list(DATABASE, query, field_parameter=title)
     return render_template("webtags.html", tags=tag_list, title=title, types=get_types(), fields=columns)
 
 
-@app.route('/tags/cars')
+@app.route('/cars')
 def render_cars():
+    sort = request.args.get('sort')
+    if sort is None:
+        sort='make'
+    query = "SELECT * FROM games ORDER BY " + sort
+    games_list = get_data_list(DATABASE, query)
+
     title = 'CARS'
     columns = ['Make', 'Model', 'Year From']
-    query = "SELECT make, model, year_from FROM car_list"
-    con = create_connection(DATABASE)
-    cur = con.cursor()
-    cur.execute(query)
-    tag_list = cur.fetchall()
-    print(tag_list)
-    con.close()
-    return render_template("webtags.html", tags=tag_list, title=title, types=get_types(), fields=columns)
+
+    return render_template("cars.html", tags=games_list, title=title, types=get_types(), fields=columns)
+
+
+@app.route('/cars')
+def render_cars_page():
+    pass
 
 
 @app.route('/search', methods=['GET', 'POST'])

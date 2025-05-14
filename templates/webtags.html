@@ -3,23 +3,19 @@
 {% block main %}  <!--this is the content of 'main' if called from base.html-->
     <h2>{{ title }}</h2>  <!--reference to title parameter passed when html was rendered-->
     <table>
-        <thead>
-            <tr>
-                {% for field in fields %}
-                <th>{{ field }}</th>
-                {% endfor %}
-            </tr>
+    {% for tag in tags %}  <!--for loop in html -->
 
-        </thead>
+        <tr>
+        {% for data in range(tag|length) %}
+            {% if data == 0 %}
+                <td>{{ tag[data] }}</td>
+            {% else %}
+                <td>{{ tag[data] }}</td>
+            {% endif %}
 
-        <tbody>
-            {% for tag in tags %}  <!--for loop in html -->
-                <tr>
-                {% for data in tag %}
-                    <td>{{ data }}</td>
-                {% endfor %}
-                </tr>
-            {% endfor %}  <!--end the for loop-->
-        </tbody>
+        {% endfor %}
+        </tr>
+
+    {% endfor %}  <!--end the for loop-->
     </table>
 {% endblock %}
