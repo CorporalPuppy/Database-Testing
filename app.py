@@ -31,6 +31,7 @@ def get_data_list(database, query, field_parameter=''):
     con.close()
     return tag_list
 
+
 @app.route('/')
 def render_home():  # put application's code here
     return render_template("index.html", types=get_types())
@@ -46,18 +47,26 @@ def render_webpage(tag_type):
     return render_template("webtags.html", tags=tag_list, title=title, types=get_types(), fields=columns)
 
 
-@app.route('/cars')
+@app.route('/cars/')
 def render_cars():
     sort = request.args.get('sort')
+    print(sort)
     if sort is None:
-        sort='make'
-    query = "SELECT * FROM games ORDER BY " + sort
+        sort = 'id'
+    query = "SELECT * FROM car_list ORDER BY " + sort
+    if sort in ['year_from', 'year_to', 'seater_no']:
+        query = query + " DESC"
     games_list = get_data_list(DATABASE, query)
 
     title = 'CARS'
-    columns = ['Make', 'Model', 'Year From']
-
-    return render_template("cars.html", tags=games_list, title=title, types=get_types(), fields=columns)
+    column_names = ['ID', 'Make', 'Model', 'Year From', 'Year To', 'Body Type', 'No of Seaters']
+    raw_columns = ['id', 'make', 'model', 'year_from', 'year_to', 'body_type', 'seater_no']
+    columns = []
+    for column in raw_columns:
+        new_name = '/cars/?sort=' + column
+        print(new_name)
+        columns.append(new_name)
+    return render_template("cars.html", tags=games_list, title=title, types=get_types(), field_names=column_names, fields=columns)
 
 
 @app.route('/cars')

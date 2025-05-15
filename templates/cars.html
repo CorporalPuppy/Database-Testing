@@ -4,9 +4,9 @@
     <h2>{{ title }}</h2>  <!--reference to title parameter passed when html was rendered-->
     <table>
     <tr>
-        <th><a href="/?sort=make">{{ field[0] }}</a></th>
-        <th><a href="/?sort=model">{{ field[1] }}</a></th>
-        <th><a href="/?sort=year_from">{{ field[2] }}</a></th>
+        {% for field in range(fields|length) %}
+            <th><a href={{ fields[field] }}>{{ field_names[field] }}</a></th>
+        {% endfor %}
     </tr>
     {% for tag in tags %}  <!--for loop in html -->
         <tr>
